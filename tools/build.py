@@ -2303,11 +2303,14 @@ def main() -> int:
             " https://tpc.googlesyndication.com https://www.google-analytics.com; "
             "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'"
             " https://pagead2.googlesyndication.com https://www.googletagmanager.com"
-            " https://www.google-analytics.com; "
-            "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; "
+            " https://www.google-analytics.com https://fundingchoicesmessages.google.com"
+            " https://static.cloudflareinsights.com; "
+            "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com"
+            " https://fundingchoicesmessages.google.com; "
             "connect-src 'self' https://pagead2.googlesyndication.com"
             " https://googleads.g.doubleclick.net https://www.googletagmanager.com"
-            " https://www.google-analytics.com https://*.google-analytics.com; "
+            " https://www.google-analytics.com https://*.google-analytics.com"
+            " https://fundingchoicesmessages.google.com https://cloudflareinsights.com; "
             "frame-ancestors 'self'; base-uri 'self'; form-action 'self'\n"
         )
 
