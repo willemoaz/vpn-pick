@@ -306,6 +306,69 @@ def check_document_basics(pages: list[str], parsed: dict) -> None:
                     "the string is escaped twice and will show as markup")
 
 
+def check_verified_dates(pages: list[str], parsed: dict) -> None:
+    """
+    Freshness is a factual claim, so it cannot come from the build clock: a
+    deploy that changes nothing must not claim it re-verified every price.
+
+    SITE["verified_on"] is the single source for it. The Review schema dates
+    must carry that same date, no JSON-LD block may use the build date while it
+    differs, and the visible "verified" labels must show it in the page language.
+    """
+    global checks_run
+    checks_run += 1
+
+    import build as build_mod
+    from datetime import date
+
+    verified = build_mod.SITE.get("verified_on") or ""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", verified):
+        err(f"SITE['verified_on'] must be an explicit ISO date, got {verified!r} — "
+            "a deploy is not a fact-check")
+        return
+    try:
+        date.fromisoformat(verified)
+    except ValueError:
+        err(f"SITE['verified_on'] {verified!r} is not a real calendar date")
+        return
+
+    from render import long_date
+
+    today = build_mod.BUILD_DATE
+    want = {"en": long_date(verified, "en"), "sv": long_date(verified, "sv")}
+    labels = (
+        "Prices verified", "Prices and facts verified on",
+        "Prices and facts last verified", "Priser verifierade",
+        "Priser och fakta verifierade", "Priser och fakta senast verifierade",
+        "Register checked against provider pages on",
+        "Registret kontrollerades mot leverantörernas sidor",
+    )
+
+    for page in pages:
+        p = parsed[page]
+        for raw in p.jsonld:
+            try:
+                doc = json.loads(raw)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(doc, dict):
+                continue
+            if doc.get("@type") == "Review" and doc.get("dateModified") != verified:
+                err(f"{page}: Review dateModified {doc.get('dateModified')!r} does not "
+                    f"match SITE['verified_on'] {verified!r}")
+            if today != verified:
+                for key in ("datePublished", "dateModified"):
+                    if doc.get(key) == today:
+                        err(f"{page}: JSON-LD {key} is the build date {today}; freshness "
+                            f"must come from SITE['verified_on'], not from the build clock")
+
+        lang = page.split("/", 1)[0]
+        markup = read(page)
+        if any(label in markup for label in labels) and want[lang] not in markup:
+            err(f"{page}: shows a verification label but not with {want[lang]!r}, "
+                f"the date SITE['verified_on'] holds ({verified})")
+
+
 def check_affiliate_labels(pages: list[str]) -> None:
     """
     Swedish law (marknadsföringslagen) plus the industry recommendation from
@@ -1358,6 +1421,7 @@ def main() -> int:
     check_locale_pairs(pages)
     check_hreflang(pages, parsed)
     check_document_basics(pages, parsed)
+    check_verified_dates(pages, parsed)
     check_affiliate_labels(pages)
     check_outbound_links(pages)
     check_sort_keys(pages)

@@ -48,7 +48,11 @@ def asset_key(rel: str) -> str:
     """
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     with open(os.path.join(base, "assets", rel), "rb") as fh:
-        return hashlib.sha1(fh.read()).hexdigest()[:8]
+        raw = fh.read()
+    # Git may check text files out with CRLF on Windows while CI builds from
+    # LF. Hash the logical content so both produce the same public URL instead
+    # of every Windows build silently changing every page's asset hash.
+    return hashlib.sha1(raw.replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 
 def gtag_head(site: dict) -> str:
@@ -152,7 +156,7 @@ def show_alt(lang: str) -> bool:
 
 
 def long_date(iso: str, lang: str) -> str:
-    """'2026-10-04' -> '4 October 2026' / '4 oktober 2026'."""
+    """'2026-10-04' -> 'October 4, 2026' / '4 oktober 2026'."""
     if not iso:
         return ""
     try:
@@ -169,6 +173,28 @@ def long_date(iso: str, lang: str) -> str:
     if lang == "sv":
         return f"{d} {months[m - 1]} {y}"
     return f"{months[m - 1]} {d}, {y}"
+
+
+def month_year(iso: str, lang: str) -> str:
+    """'2025-12' -> 'December 2025' / 'december 2025'.
+
+    Audit reports are published with a month, not a day, so a full date would
+    invent precision the source does not have.
+    """
+    if not iso:
+        return ""
+    try:
+        y, m = (int(x) for x in iso.split("-")[:2])
+    except ValueError:
+        return iso
+    months = (
+        ["januari", "februari", "mars", "april", "maj", "juni",
+         "juli", "augusti", "september", "oktober", "november", "december"]
+        if lang == "sv" else
+        ["January", "February", "March", "April", "May", "June",
+         "July", "August", "September", "October", "November", "December"]
+    )
+    return f"{months[m - 1]} {y}"
 
 
 # ---------------------------------------------------------------------------
@@ -394,6 +420,7 @@ NAV_ITEMS = [
     ("best-vpn-for/",     {"en": "Best VPN for", "sv": "Bäst VPN för"}),
     ("vpn-explained/",    {"en": "Explained", "sv": "Förklaringar"}),
     ("reviews.html",      {"en": "Reviews", "sv": "Recensioner"}),
+    ("audits.html",       {"en": "Audits", "sv": "Granskningar"}),
     ("how-we-test.html",  {"en": "How we test", "sv": "Så testar vi"}),
     ("faq.html",          {"en": "FAQ", "sv": "Frågor"}),
     ("about.html",        {"en": "About", "sv": "Om oss"}),
@@ -490,6 +517,7 @@ def footer(ctx: dict, lang: str) -> str:
         <h2>{t("footer_guides", lang)}</h2>
         <ul>
           <li><a href="{ctx["path"]("compare.html", lang)}">{t("nav_compare", lang)}</a></li>
+          <li><a href="{ctx["path"]("audits.html", lang)}">{t("nav_audits", lang)}</a></li>
           <li><a href="{ctx["path"]("best-vpn-for/", lang)}">{t("bfv_hub_link", lang)}</a></li>
           <li><a href="{ctx["path"]("vpn-explained/", lang)}">{t("explained_hub_link", lang)}</a></li>
           <li><a href="{ctx["path"]("how-we-test.html", lang)}">{t("nav_how", lang)}</a></li>
@@ -922,8 +950,8 @@ def ld_review(ctx: dict, lang: str, p: dict) -> dict:
         "@type": "Review",
         "name": f"{p['name']} — {ctx['t']('review_headline_fmt', lang).format(name=p['name'])}",
         "reviewBody": strip_tags(p["verdict"][lang]),
-        "datePublished": ctx["build_date"],
-        "dateModified": ctx["build_date"],
+        "datePublished": ctx["verified_on"],
+        "dateModified": ctx["verified_on"],
         "publisher": {"@type": "Organization", "name": ctx["site"]["name"]},
         "itemReviewed": {
             "@type": "SoftwareApplication",

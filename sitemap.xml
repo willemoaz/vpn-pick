@@ -26,6 +26,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://vpn-pick.com/en/audits.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vpn-pick.com/en/audits.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vpn-pick.com/sv/audits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vpn-pick.com/en/audits.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://vpn-pick.com/en/vpn/nordvpn.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://vpn-pick.com/en/vpn/nordvpn.html"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vpn-pick.com/sv/vpn/nordvpn.html"/>
@@ -375,6 +383,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vpn-pick.com/en/reviews.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vpn-pick.com/en/reviews.html"/>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vpn-pick.com/sv/audits.html</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vpn-pick.com/sv/audits.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vpn-pick.com/en/audits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vpn-pick.com/en/audits.html"/>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>

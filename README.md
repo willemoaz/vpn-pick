@@ -5,8 +5,8 @@ affiliate programmes. Static HTML, CSS and vanilla JavaScript — no framework, 
 build toolchain, no runtime dependencies.
 
 ```
-en/            44 English pages
-sv/            44 Swedish pages (same structure, translated, separate URLs)
+en/            45 English pages
+sv/            45 Swedish pages (same structure, translated, separate URLs)
 assets/
   css/         one stylesheet, dark + light
   js/          progressive enhancement only
@@ -33,7 +33,7 @@ Python 3.9+ is the only requirement. Nothing else is needed to run the site.
 
 `assets/data/providers.json` is the single source of truth. Every price, server
 count, audit name and score lives there. `build.py` reads it and renders both
-language versions of all 88 pages, so the English and Swedish sites cannot drift
+language versions of all 90 pages, so the English and Swedish sites cannot drift
 apart and no fact can be stated on one page but forgotten on another.
 
 **Change the data, not the pages.** Adding a provider means adding one object to
@@ -71,7 +71,7 @@ Edit the `SITE` block at the top of `tools/build.py`:
 
 Swedish marketing law (marknadsföringslagen 4 §) requires that a consumer can
 identify who is behind the advertising and how to reach them. This block is
-printed in the footer of all 88 pages and on the about page. The validator
+printed in the footer of all 90 pages and on the about page. The validator
 checks name, address, email and a `mailto:` link on every page.
 
 ### 3. Verify the check passes
@@ -95,7 +95,7 @@ Static output, so any of these work with no configuration:
 
 ## What the validator enforces
 
-`check.py` runs 27 checks and refuses to pass while any of these fail:
+`check.py` runs 28 checks and refuses to pass while any of these fail:
 
 | Check | Why it matters |
 |---|---|
@@ -104,6 +104,7 @@ Static output, so any of these work with no configuration:
 | `hreflang` correct, `x-default` matches a real alternate | Hreflang must be reciprocal |
 | Exactly one `<h1>`, no skipped heading levels, balanced tags, unique ids | Accessibility + SEO |
 | `<meta name="description">` on every page | Search snippets |
+| Verification dates come from `SITE["verified_on"]`, never from the build clock | A deploy must not claim it re-verified every price |
 | No double-escaped entities (`&amp;#x27;`) | Escaping twice shows markup to readers |
 | `target="_blank"` always carries `rel="noopener"` | Reverse tabnabbing |
 | Outbound `rel`/`data-affiliate` match the real link type | Never claim commission on a plain link |
@@ -162,6 +163,8 @@ situation.
 |---|---|
 | Interface strings (labels, buttons, table headers) | `S` in `tools/content.py` |
 | Page prose (home, compare, methodology, about, FAQ) | `HOME`, `COMPARE`, `HOW_WE_TEST`, `ABOUT`, `FAQ_GENERAL` in `tools/content.py` |
+| Audit tracker prose and labels | `AUDITS` in `tools/content.py` |
+| Date shown as "last verified" | `"verified_on"` in the `SITE` block of `tools/build.py` — change it only after re-checking `providers.json` |
 | Legal pages | `LEGAL` in `tools/content.py` |
 | Provider facts, prices, scores, pros and cons | `assets/data/providers.json` |
 | Affiliate URLs and terms | `assets/data/affiliates.json` |

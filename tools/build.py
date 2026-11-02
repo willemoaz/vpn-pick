@@ -5,7 +5,7 @@ build.py — generates the entire static site into ./en, ./sv and the root.
     python3 tools/build.py
 
 Output is plain static HTML with no runtime dependencies. This script exists
-so the 64 pages of bilingual content cannot drift out of sync with each other
+so every page of bilingual content cannot drift out of sync with each other
 or with assets/data/providers.json — change the data, re-run, and every page
 in both languages updates at once.
 """
@@ -31,13 +31,15 @@ from render import weighted_score  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "assets", "data")
+# Build metadata only. Never use this as a "verified" date: a deploy is not a
+# fact-check. Freshness claims come from SITE["verified_on"] below.
 BUILD_DATE = date.today().isoformat()
 
 # ---------------------------------------------------------------------------
 # Site identity — printed in the footer of every page and on the about page.
 # marknadsföringslagen 4 §: a reader must be able to identify who is behind
 # the advertising and reach them. tools/check.py verifies that the legal name,
-# postal address and email address are present on all 64 pages, and that no
+# postal address and email address are present on every page, and that no
 # __REPLACE placeholder is left in the generated HTML.
 # ---------------------------------------------------------------------------
 
@@ -45,6 +47,10 @@ SITE = {
     "name": "VPN-Pick.com",
     "tagline": {"en": "VPN reviews", "sv": "VPN-recensioner"},
     "origin": "https://vpn-pick.com",  # <-- set your real domain here
+    # The date the prices and provider facts in providers.json were last
+    # checked by hand. Change this only after re-checking them, never from the
+    # build clock. Every visible "verified" label and Review schema date uses it.
+    "verified_on": "2026-10-08",
     "legal_name": "Daniel Vilhelmsson",
     "email": "daniel@vpn-pick.com",
     "address": "Tessingatan 1C, 46141 Trollhättan",
@@ -151,6 +157,7 @@ def make_context() -> dict:
         "use_case_picks": USE_CASE_PICKS,
         "build_date": BUILD_DATE,
         "build_year": BUILD_DATE[:4],
+        "verified_on": SITE["verified_on"],
         "sprite": sprite + EXTRA_SPRITE,
         "weights": weights,
     }
@@ -638,6 +645,154 @@ def cta_band(ctx, lang: str, *, title: str, body: str, label: str,
 # ---------------------------------------------------------------------------
 
 
+AUDIT_RECENT_MONTHS = 18
+
+
+def audit_status(p: dict, verified_on: str) -> str:
+    """'recent', 'dated' or 'none', relative to the hand-checked date.
+
+    The threshold is editorial and deliberately explicit. A build must never
+    make an old audit look current.
+    """
+    latest = (p.get("audit") or {}).get("latest") or ""
+    if not re.fullmatch(r"\d{4}-\d{2}", latest):
+        return "none"
+    try:
+        latest_year, latest_month = (int(x) for x in latest.split("-"))
+        verified_year, verified_month = (int(x) for x in verified_on.split("-")[:2])
+    except ValueError:
+        return "none"
+    months = (verified_year - latest_year) * 12 + (verified_month - latest_month)
+    return "recent" if months <= AUDIT_RECENT_MONTHS else "dated"
+
+
+def audit_summary(ctx, lang: str) -> str:
+    """Headline counts for the audit tracker. Everything is derived from
+    providers.json so the page cannot drift from the reviews."""
+    a = C.AUDITS[lang]
+    providers = ctx["providers"]
+    total_reports = sum(p["audit"]["count"] for p in providers)
+    recent = sum(1 for p in providers
+                 if audit_status(p, ctx["verified_on"]) == "recent")
+    without = sum(1 for p in providers if not p["audit"]["count"])
+
+    cards = [
+        (str(len(providers)), a["stat_providers"], ""),
+        (str(total_reports), a["stat_reports"], ""),
+        (a["stat_recent_value"].format(a=recent, b=len(providers)),
+         a["stat_recent"], "good"),
+        (str(without), a["stat_none"], "warn"),
+    ]
+    items = "".join(
+        f'<div class="audit-stat">'
+        f'<div class="audit-stat__value{" audit-stat__value--" + tone if tone else ""}">'
+        f'{e(value)}</div>'
+        f'<div class="audit-stat__label">{e(label)}</div></div>'
+        for value, label, tone in cards
+    )
+    return f'<div class="audit-summary">{items}</div>'
+
+
+def audit_table(ctx, lang: str) -> str:
+    a = C.AUDITS[lang]
+    providers = by_rank(ctx["providers"])
+    eye_map = {
+        "none": ("badge--good", "eye_none"),
+        "none-eu": ("badge--good", "eye_none"),
+        "5-eyes": ("badge--warn", "eye_5"),
+        "9-eyes": ("badge--warn", "eye_9"),
+        "14-eyes": ("badge--warn", "eye_14"),
+    }
+
+    rows = []
+    for p in providers:
+        status = audit_status(p, ctx["verified_on"])
+        count = p["audit"]["count"]
+        latest = p["audit"]["latest"]
+        latest_sort = latest.replace("-", "") if status != "none" else "0"
+        latest_label = R.month_year(latest, lang) if status != "none" else "—"
+        badge_cls = {"recent": "badge--good",
+                     "dated": "badge--warn",
+                     "none": "badge--bad"}[status]
+        eye_cls, eye_key = eye_map.get(p["eyesAlliance"], ("badge--warn", "eye_5"))
+        ram = (
+            f'<span class="pill-mini pill-mini--yes">{icon("check")}'
+            f'{t(ctx, "yes", lang)}</span>'
+            if p["ramOnly"] else
+            f'<span class="pill-mini pill-mini--no">{icon("minus-circle")}'
+            f'{t(ctx, "no", lang)}</span>'
+        )
+        firm = e(p["audit"]["firm"]) if count else e(a["status_none"])
+
+        rows.append(
+            f'<tr data-name="{e(p["name"])}" data-rank="{p["rank"]}" '
+            f'data-recency="{status}" data-count="{count}" '
+            f'data-latest="{latest_sort}">'
+            f'<td class="cell-provider" data-key="rank" data-sort="{p["rank"]}">'
+            f'<a class="audit-provider" href="{ctx["path"]("vpn/" + p["slug"] + ".html", lang)}">'
+            f'{R.monogram(ctx, p, "mono-badge--sm")}'
+            f'<span>{e(p["name"])}</span></a>'
+            f'<span class="audit-rank">#{p["rank"]}</span></td>'
+            f'<td class="num" data-key="count" data-sort="{count}">'
+            f'{count if count else "—"}</td>'
+            f'<td data-key="latest" data-sort="{latest_sort}">'
+            f'<span class="audit-date">{e(latest_label)}</span><br>'
+            f'<span class="badge {badge_cls}">{e(a["status_" + status])}</span></td>'
+            f'<td class="audit-firm" data-key="firm">{firm}</td>'
+            f'<td class="cell-jurisdiction" data-key="jurisdiction" '
+            f'data-sort="{0 if p["eyesAlliance"] in ("none", "none-eu") else 1}">'
+            f'<span class="country">{e(p["headquarters"])}</span><br>'
+            f'<span class="badge {eye_cls}">{t(ctx, eye_key, lang)}</span></td>'
+            f'<td data-key="ram" data-sort="{1 if p["ramOnly"] else 0}">{ram}</td>'
+            f'<td data-key="source">'
+            f'<a class="audit-source" href="{e(p["audit"]["url"])}">'
+            f'{e(a["source_link"])} {icon("external")}</a></td>'
+            f'</tr>'
+        )
+
+    n = len(providers)
+    return f"""<div class="table-tools">
+  <div class="select-wrap">
+    <select class="sel" id="audit-recency" aria-label="{e(a["filter_label"])}">
+      <option value="">{e(a["filter_all"].format(n=n))}</option>
+      <option value="recent">{e(a["filter_recent"])}</option>
+      <option value="dated">{e(a["filter_dated"])}</option>
+      <option value="none">{e(a["filter_none"])}</option>
+    </select>
+    {icon("chevron-down")}
+  </div>
+  <div class="select-wrap">
+    <select class="sel" id="audit-sort" aria-label="{e(a["sort_label"])}">
+      <option value="rank:asc">{e(a["sort_rank"])}</option>
+      <option value="latest:desc">{e(a["sort_latest"])}</option>
+      <option value="count:desc">{e(a["sort_count"])}</option>
+      <option value="name:asc">{e(a["sort_name"])}</option>
+    </select>
+    {icon("chevron-down")}
+  </div>
+  <p class="faint" id="audit-status" role="status" aria-live="polite"
+     data-showing-all="{e(a["showing_all"].format(n=n))}"
+     data-showing="{e(a["showing_some"])}">{e(a["showing_all"].format(n=n))}</p>
+</div>
+<noscript><p class="faint" style="margin-bottom:1rem">{e(a["noscript_note"])}</p></noscript>
+<div class="table-wrap">
+  <table class="audit-table" id="audit-table">
+    <caption>{e(a["caption"])}</caption>
+    <thead><tr>
+      <th scope="col">{e(a["col_provider"])}</th>
+      <th scope="col" class="num">{e(a["col_count"])}</th>
+      <th scope="col">{e(a["col_latest"])}</th>
+      <th scope="col">{e(a["col_firm"])}</th>
+      <th scope="col">{e(a["col_jurisdiction"])}</th>
+      <th scope="col">{e(a["col_ram"])}</th>
+      <th scope="col">{e(a["col_source"])}</th>
+    </tr></thead>
+    <tbody>{"".join(rows)}</tbody>
+  </table>
+</div>
+<p class="cmp__empty" id="audit-empty" hidden>{e(a["empty"])}</p>"""
+
+
 def page_home(ctx, lang):
     rel = "index.html"
     enter(ctx, lang, rel)
@@ -653,7 +808,7 @@ def page_home(ctx, lang):
     )
 
     trust = "".join(
-        f"<span>{icon('check')}{e(item.format(date=R.long_date(ctx['build_date'], lang)))}</span>"
+        f"<span>{icon('check')}{e(item.format(date=R.long_date(ctx['verified_on'], lang)))}</span>"
         for item in h["trust"]
     )
 
@@ -713,6 +868,22 @@ def page_home(ctx, lang):
     <p class="section-footer">
       <a class="btn btn--primary" href="{ctx["path"]("compare.html", lang)}">
         {e(h["compare_cta"])} {icon("arrow-right")}
+      </a>
+    </p>
+  </div>
+</section>
+
+<section class="section" id="audit-tracker">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="eyebrow">{icon("audit")} {e(C.AUDITS[lang]["eyebrow"])}</span>
+      <h2>{e(C.AUDITS[lang]["home_title"])}</h2>
+      <p class="lede">{e(C.AUDITS[lang]["home_lede"])}</p>
+    </header>
+    {audit_summary(ctx, lang)}
+    <p class="section-footer">
+      <a class="btn btn--primary" href="{ctx["path"]("audits.html", lang)}">
+        {e(C.AUDITS[lang]["home_cta"])} {icon("arrow-right")}
       </a>
     </p>
   </div>
@@ -829,7 +1000,7 @@ def page_compare(ctx, lang):
     <p class="lede">{e(c["lede"])}</p>
     <p class="hero__meta">
       {icon("refresh")} {e(t(ctx, "verified_on", lang).format(
-          date=R.long_date(ctx["build_date"], lang)))}
+          date=R.long_date(ctx["verified_on"], lang)))}
     </p>
   </div>
 </section>
@@ -839,7 +1010,7 @@ def page_compare(ctx, lang):
     {compare_table(ctx, lang, providers, with_tools=True)}
     <p class="section-footer">
       {icon("refresh")} {e(t(ctx, "verified_on", lang).format(
-          date=R.long_date(ctx["build_date"], lang)))}
+          date=R.long_date(ctx["verified_on"], lang)))}
     </p>
   </div>
 </section>
@@ -894,6 +1065,12 @@ def page_reviews_index(ctx, lang):
 
     title_s = C.S["reviews_index_title"][lang]
     lede_s = C.S["reviews_index_lede"][lang]
+    audit_note = R.callout(
+        ctx, lang, "", C.AUDITS[lang]["reviews_title"],
+        f'<span>{e(C.AUDITS[lang]["reviews_body"])}</span>'
+        f'<p style="margin-top:.6rem"><a href="{ctx["path"]("audits.html", lang)}">'
+        f'{e(C.AUDITS[lang]["reviews_cta"])} {icon("arrow-right")}</a></p>',
+    )
 
     body = f"""<main id="main">
 <section class="section">
@@ -903,6 +1080,7 @@ def page_reviews_index(ctx, lang):
       <h1>{e(title_s)}</h1>
       <p class="lede">{e(lede_s)}</p>
     </div>
+    {audit_note}
     {review_index(ctx, lang)}
     <p class="faint" style="margin-top:2rem">
       {icon("scale")} {e(C.S["score_model_foot"][lang])}
@@ -915,6 +1093,85 @@ def page_reviews_index(ctx, lang):
     ld = [R.ld_org(ctx), R.ld_itemlist(ctx, lang, providers, title_s)]
     return assemble(ctx, lang, rel, f"{title_s} | {SITE['name']}",
                     lede_s[:180], body, jsonld=ld, nav_active="reviews.html")
+
+
+def page_audits(ctx, lang):
+    rel = "audits.html"
+    enter(ctx, lang, rel)
+    a = C.AUDITS[lang]
+    providers = by_rank(ctx["providers"])
+    trail = [(C.S["nav_home"][lang], "index.html"), (a["eyebrow"], None)]
+
+    findings = "".join(f"<p>{e(x)}</p>" for x in a["findings"])
+    limits = "".join(f"<li>{e(x)}</li>" for x in a["limits"])
+    method = "".join(f"<p>{e(x)}</p>" for x in a["method"])
+
+    before, _, after = a["corrections"].partition("{email}")
+    corrections = (
+        f'{e(before)}<a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a>{e(after)}'
+    )
+
+    body = f"""<main id="main">
+<section class="section">
+  <div class="wrap">
+    <div class="wrap-tight" style="padding-inline:0">
+      {R.breadcrumbs(ctx, lang, trail)}
+      <span class="eyebrow">{icon("audit")} {e(a["eyebrow"])}</span>
+      <h1>{e(a["h1"])}</h1>
+      <p class="lede">{e(a["lede"])}</p>
+      <p class="faint" style="margin-top:1rem">
+        {icon("refresh")} {e(a["verified_fmt"].format(
+            date=R.long_date(ctx["verified_on"], lang)))}
+      </p>
+    </div>
+    <div style="margin-top:2rem">{audit_summary(ctx, lang)}</div>
+  </div>
+</section>
+
+<section class="section section--alt" id="register">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{e(a["table_title"])}</h2>
+      <p class="lede">{e(a["table_lede"])}</p>
+    </header>
+    {audit_table(ctx, lang)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{e(a["findings_title"])}</h2></div>
+    <div class="prose">{findings}</div>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="wrap">
+    <div class="card-grid">
+      <div class="card card--pad-lg">
+        <h2>{e(a["limits_title"])}</h2>
+        <ul class="prose" style="margin-top:1rem">{limits}</ul>
+      </div>
+      <div class="card card--pad-lg">
+        <h2>{e(a["method_title"])}</h2>
+        <div class="prose" style="margin-top:1rem">{method}</div>
+      </div>
+    </div>
+    <p class="faint" style="margin-top:1.5rem">{icon("info")} {corrections}</p>
+  </div>
+</section>
+</main>"""
+
+    ld = [
+        R.ld_org(ctx),
+        R.ld_breadcrumbs(ctx, lang, trail),
+        R.ld_article(ctx, lang, title=a["h1"], description=a["lede"], rel=rel,
+                     published=ctx["verified_on"], modified=ctx["verified_on"]),
+        R.ld_itemlist(ctx, lang, providers, a["table_title"]),
+    ]
+    return assemble(ctx, lang, rel, f'{a["h1"]} | {SITE["name"]}',
+                    a["lede"][:180], body, jsonld=ld, nav_active="audits.html",
+                    script="audits.js")
 
 
 def page_review(ctx, lang, p):
@@ -954,7 +1211,8 @@ def page_review(ctx, lang, p):
         (t(ctx, "facet_opensource", lang),
          yesno(p["openSourceApps"], lang)),
         (t(ctx, "facet_audit", lang),
-         f'{p["audit"]["count"]}× {e(p["audit"]["firm"])} · {e(p["audit"]["latest"])}'
+         f'{p["audit"]["count"]}× {e(p["audit"]["firm"])} · '
+         f'{e(R.month_year(p["audit"]["latest"], lang))}'
          if p["audit"]["count"] else t(ctx, "audit_none", lang)),
         (t(ctx, "facet_court", lang),
          yesno(p["courtTested"], lang)),
@@ -1073,12 +1331,25 @@ def page_review(ctx, lang, p):
         (p["name"], None),
     ]
 
+    audit_tracker_link = (
+        f'<a href="{ctx["path"]("audits.html", lang)}">'
+        f'{e(C.S["audit_tracker_link"][lang])}</a>'
+    )
+    audit_source_label = (C.S["provider_audit_page"][lang]
+                          if p["audit"]["count"]
+                          else C.S["provider_transparency_page"][lang])
+    audit_primary_link = (
+        f'<a href="{e(p["audit"]["url"])}">{e(audit_source_label)} '
+        f'{icon("external")}</a>'
+    )
     audit_source_html = (
         f'<p class="muted prose" style="margin-top:1.25rem">'
-        f'{e(C.S["audit_source"][lang].format(firm=p["audit"]["firm"]))}</p>'
+        f'{e(C.S["audit_source"][lang].format(firm=p["audit"]["firm"]))}<br>'
+        f'{audit_primary_link} · {audit_tracker_link}</p>'
         if p["audit"]["count"] else
         f'<p class="muted prose" style="margin-top:1.25rem">'
-        f'{e(C.S["audit_source_none"][lang])}</p>'
+        f'{e(C.S["audit_source_none"][lang])}<br>'
+        f'{audit_primary_link} · {audit_tracker_link}</p>'
     )
 
     body = f"""<main id="main">
@@ -1125,7 +1396,7 @@ def page_review(ctx, lang, p):
       <p class="verdict__label">{e(r["verdict_label"])}</p>
       <p style="font-size:1.06rem;line-height:1.65">{e(p["verdict"][lang])}</p>
       <p class="faint" style="margin-top:1rem">
-        {icon("refresh")} {e(r["update_note"])} {e(R.long_date(ctx["build_date"], lang))}
+        {icon("refresh")} {e(r["update_note"])} {e(R.long_date(ctx["verified_on"], lang))}
       </p>
     </div>
   </div>
@@ -1445,7 +1716,7 @@ def page_best_vpn_for(ctx, lang, topic: dict):
     {compare_table(ctx, lang, providers)}
     <p class="section-footer">
       {icon("refresh")} {e(t(ctx, "verified_on", lang).format(
-          date=R.long_date(ctx["build_date"], lang)))}
+          date=R.long_date(ctx["verified_on"], lang)))}
     </p>
   </div>
 </section>
@@ -1766,8 +2037,8 @@ def page_explained(ctx, lang, topic: dict):
         R.ld_org(ctx),
         R.ld_article(ctx, lang, title=a["title"], description=a["desc"],
                      rel=f"vpn-explained/{slug}/",
-                     published=topic.get("published", ctx["build_date"]),
-                     modified=topic.get("modified", ctx["build_date"])),
+                     published=topic.get("published", ctx["verified_on"]),
+                     modified=topic.get("modified", ctx["verified_on"])),
         R.ld_faqpage([(q, resolve_tokens(ans, ctx, lang, html=False))
                       for q, ans in a["faq"]]),
         R.ld_breadcrumbs(ctx, lang, trail),
@@ -1837,6 +2108,21 @@ def page_how_we_test(ctx, lang):
   <div class="wrap">
     <div class="section-head"><h2>{e(hw["indep_title"])}</h2></div>
     <div class="card-grid">{indep}</div>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="wrap wrap-tight">
+    <div class="card card--pad-lg">
+      <span class="eyebrow">{icon("audit")} {e(C.AUDITS[lang]["eyebrow"])}</span>
+      <h2 style="margin-top:.6rem">{e(C.AUDITS[lang]["method_link_title"])}</h2>
+      <p class="muted" style="margin-top:.75rem">{e(C.AUDITS[lang]["method_link_body"])}</p>
+      <p style="margin-top:1rem">
+        <a class="btn btn--ghost btn--sm" href="{ctx["path"]("audits.html", lang)}">
+          {e(C.AUDITS[lang]["method_link_cta"])} {icon("arrow-right")}
+        </a>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -1980,7 +2266,7 @@ def page_legal(ctx, lang, which: str):
     <h1>{e(d["h1"])}</h1>
     <p class="lede">{e(d["lede"])}</p>
     <p class="faint" style="margin-top:1rem">
-      {e(d["updated"])}: {e(R.long_date(ctx["build_date"], lang))}
+      {e(d["updated"])}: {e(R.long_date(ctx["verified_on"], lang))}
     </p>
     {sections}
   </div>
@@ -2016,7 +2302,7 @@ def provider_faq(p, lang):
         audit_answer = C.S["pf_a_audit"][lang].format(
             firm=p["audit"]["firm"],
             count=p["audit"]["count"],
-            latest=p["audit"]["latest"],
+            latest=R.month_year(p["audit"]["latest"], lang),
             **_audit_kw,
         )
     else:
@@ -2235,6 +2521,7 @@ def main() -> int:
         emit(lang, "index.html", page_home(ctx, lang), "daily", "1.0")
         emit(lang, "compare.html", page_compare(ctx, lang), "weekly", "0.9")
         emit(lang, "reviews.html", page_reviews_index(ctx, lang), "weekly", "0.8")
+        emit(lang, "audits.html", page_audits(ctx, lang), "monthly", "0.8")
         for p in ctx["providers"]:
             emit(lang, f"vpn/{p['slug']}.html", page_review(ctx, lang, p),
                  "weekly", "0.8")

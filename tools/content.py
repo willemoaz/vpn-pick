@@ -24,6 +24,7 @@ S = {
     # nav
     "nav_compare":         {"en": "Compare", "sv": "Jämför"},
     "nav_reviews":         {"en": "Reviews", "sv": "Recensioner"},
+    "nav_audits":          {"en": "Audits", "sv": "Granskningar"},
     "nav_how":             {"en": "How we test", "sv": "Så testar vi"},
     "nav_faq":             {"en": "FAQ", "sv": "Frågor"},
     "nav_about":           {"en": "About", "sv": "Om oss"},
@@ -80,6 +81,11 @@ S = {
     "eye_9":               {"en": "9 Eyes", "sv": "9 Eyes"},
     "eye_14":              {"en": "14 Eyes", "sv": "14 Eyes"},
     "audit_none":          {"en": "None found", "sv": "Ingen hittad"},
+    "audit_tracker_link":  {"en": "See all cited audit evidence in the audit tracker",
+                            "sv": "Se all citerad granskningsevidens i granskningsregistret"},
+    "provider_audit_page": {"en": "Provider's audit page", "sv": "Leverantörens granskningssida"},
+    "provider_transparency_page": {"en": "Provider's transparency page",
+                                   "sv": "Leverantörens transparenssida"},
 
     # footer
     "footer_about":        {"en": "About", "sv": "Om"},
@@ -88,7 +94,7 @@ S = {
         "en": "Independent VPN reviews in English and Swedish. We publish the "
               "exact method behind every score so you can disagree with us — and you should.",
         "sv": "Oberoende VPN-recensioner på engelska och svenska. Vi publicerar den "
-              "exakta metoden bakom varje betyg så att du kan disagreea med oss — och det borde du.",
+              "exakta metoden bakom varje betyg så att du kan säga emot oss — och det borde du.",
     },
     "footer_reviews":      {"en": "Providers", "sv": "Leverantörer"},
     "footer_guides":       {"en": "Guides", "sv": "Guider"},
@@ -771,6 +777,326 @@ HOW_WE_TEST = {
             "till adressen i sidfoten."
         ),
         "weights_table_caption": "Publicerade vikter, tillämpade identiskt på alla elva leverantörer",
+    },
+}
+
+
+# ---------------------------------------------------------------------------
+# Audit tracker (/audits.html)
+# ---------------------------------------------------------------------------
+
+AUDITS = {
+    "en": {
+        "eyebrow": "Evidence register",
+        "h1": "VPN audit tracker: who has actually been audited?",
+        "lede": (
+            "Ten of the eleven VPNs we review publish at least one independent audit or "
+            "attestation. This register shows who audited them, when, what the report covers "
+            "and what it does not prove. It is built from provider-published sources, not "
+            "from the auditors' working papers."
+        ),
+        "verified_fmt": "Register checked against provider pages on {date}.",
+        "stat_providers": "Providers tracked",
+        "stat_reports": "Reports cited",
+        "stat_recent": "Audited within 18 months",
+        "stat_none": "No published audit",
+        "stat_recent_value": "{a} of {b}",
+        "table_title": "Every provider, every cited audit",
+        "table_lede": (
+            "The default order is our score ranking. Filter to separate current evidence "
+            "from old evidence, then open the provider's own page to read the report."
+        ),
+        "filter_label": "Filter by audit recency",
+        "filter_all": "All {n} providers",
+        "filter_recent": "Audited within 18 months",
+        "filter_dated": "Only an audit older than 18 months",
+        "filter_none": "No published audit",
+        "sort_label": "Sort by",
+        "sort_rank": "Our ranking",
+        "sort_latest": "Most recent audit",
+        "sort_count": "Most reports cited",
+        "sort_name": "Provider name",
+        "showing_all": "Showing all {n} providers.",
+        "showing_some": "Showing {a} of {b} providers.",
+        "empty": "No provider matches that filter. Choose another filter to see the full register.",
+        "noscript_note": (
+            "JavaScript is off. The filters are unavailable, but the table below lists every "
+            "provider and every cited audit."
+        ),
+        "col_provider": "Provider",
+        "col_count": "Reports cited",
+        "col_latest": "Most recent",
+        "col_firm": "Auditor(s)",
+        "col_jurisdiction": "Jurisdiction",
+        "col_ram": "RAM-only",
+        "col_source": "Primary source",
+        "status_recent": "Within 18 months",
+        "status_dated": "Older than 18 months",
+        "status_none": "No published audit",
+        "source_link": "Provider's page",
+        "caption": (
+            "Audit reports cited by each provider, as published on the linked provider page. "
+            "Counts include no-logs attestations and independent security assessments; the "
+            "number is not a quality score."
+        ),
+        "findings_title": "What the register shows",
+        "findings": [
+            (
+                "49 reports are cited across ten providers. TunnelBear cites the most (9), "
+                "ahead of IVPN (7) and NordVPN, ExpressVPN and Mullvad (6 each). The count is "
+                "not a ranking: a provider can publish many narrow assessments, and one recent, "
+                "well-scoped no-logs audit can be stronger evidence than nine older ones."
+            ),
+            (
+                "Recency separates the field. Eight providers have a report dated within 18 "
+                "months of 8 October 2026. CyberGhost's most recent is January 2025 and "
+                "Windscribe's is March 2022. AdGuard VPN publishes no independent audit we "
+                "could find, so its no-logs claim rests on its own policy and transparency page."
+            ),
+            (
+                "Jurisdiction is a separate question from auditing. Six of the eleven are based "
+                "outside the 5/9/14-Eyes alliances; five are inside. An audit can confirm that a "
+                "provider does not keep logs; it cannot change the law that applies to the company."
+            ),
+            (
+                "Seven providers describe their server fleets as RAM-only. That makes retention "
+                "harder, but it is an architectural claim, not an audit finding, and we list it "
+                "separately for that reason."
+            ),
+        ],
+        "limits_title": "What this register is not",
+        "limits": [
+            (
+                "We did not commission, perform or pay for any of these audits. We have not "
+                "seen the auditors' working papers."
+            ),
+            (
+                "The count and date are what the provider publishes on the linked page. We have "
+                "not independently confirmed every report with the audit firm. If a provider "
+                "lists a report we cannot identify, we still count it, because the source is the "
+                "provider's own disclosure; the link lets you check."
+            ),
+            (
+                "An audit is a point-in-time assessment. It can describe the configuration the "
+                "auditor examined, not what happens on every server every day afterwards. A "
+                "report dated February 2026 may cover a period ending months earlier."
+            ),
+            (
+                "No published audit is not evidence of logging. It means the logging claim has "
+                "not been independently checked in a report we could find."
+            ),
+            (
+                "Audits do not measure speed, streaming access, app quality, customer support or "
+                "value for money. Those are scored separately."
+            ),
+        ],
+        "method_title": "How we count an audit",
+        "method": [
+            (
+                "We include a report when the provider publishes it, or a summary naming the "
+                "auditor and date, on a page we can link to. The count is the number of reports "
+                "the provider itself lists, not a number we derived."
+            ),
+            (
+                "We count no-logs attestations, SOC 2 reports and independent security "
+                "assessments together because providers publish them for the same purpose: "
+                "external verification. The table names the auditor so you can tell them apart."
+            ),
+            (
+                "We treat a report as current for 18 months from its publication month. That is "
+                "our threshold, not an industry standard: it allows for an annual audit plus time "
+                "to publish. The date is the report date, not the period covered."
+            ),
+            (
+                "Jurisdiction comes from the provider's published company address and the "
+                "intelligence-alliance membership that follows from it. RAM-only comes from the "
+                "provider's technical documentation. Neither is inferred from an audit."
+            ),
+            (
+                "We update providers.json, rebuild, and change the checked date only when we have "
+                "re-checked the linked pages. The build date is not used as a verification date."
+            ),
+        ],
+        "corrections": (
+            "If a provider has published a newer report, or a link here is wrong, email {email}."
+        ),
+        "home_title": "Who has actually audited your VPN?",
+        "home_lede": (
+            "49 audit reports across ten providers, with auditor, date, jurisdiction and "
+            "RAM-only status. One provider publishes none we could find."
+        ),
+        "home_cta": "Open the audit tracker",
+        "reviews_title": "Audit evidence, in one place",
+        "reviews_body": (
+            "See which providers publish an independent audit, who performed it, how old the "
+            "most recent report is, and what an audit cannot prove."
+        ),
+        "reviews_cta": "Open the audit tracker",
+        "method_link_title": "Audits are evidence, not a badge",
+        "method_link_body": (
+            "We track every audit the eleven providers publish: auditor, date, scope and "
+            "jurisdiction. The tracker also states what an audit cannot prove, because a logo "
+            "is not a finding."
+        ),
+        "method_link_cta": "Open the audit tracker",
+    },
+    "sv": {
+        "eyebrow": "Evidensregister",
+        "h1": "Register över VPN-granskningar: vilka är faktiskt granskade?",
+        "lede": (
+            "Tio av de elva VPN-leverantörer vi recenserar publicerar minst en oberoende "
+            "granskning eller attest. Det här registret visar vem som granskade dem, när, vad "
+            "rapporten omfattar och vad den inte bevisar. Det bygger på leverantörernas egna "
+            "publicerade sidor, inte på revisorernas arbetsmaterial."
+        ),
+        "verified_fmt": "Registret kontrollerades mot leverantörernas sidor {date}.",
+        "stat_providers": "Leverantörer i registret",
+        "stat_reports": "Citerade rapporter",
+        "stat_recent": "Granskade inom 18 månader",
+        "stat_none": "Ingen publicerad granskning",
+        "stat_recent_value": "{a} av {b}",
+        "table_title": "Alla leverantörer, alla citerade granskningar",
+        "table_lede": (
+            "Standardordningen är vår betygsordning. Filtrera för att skilja aktuell evidens "
+            "från äldre evidens och öppna sedan leverantörens egen sida för att läsa rapporten."
+        ),
+        "filter_label": "Filtrera efter hur aktuell granskningen är",
+        "filter_all": "Alla {n} leverantörer",
+        "filter_recent": "Granskad inom 18 månader",
+        "filter_dated": "Endast granskning äldre än 18 månader",
+        "filter_none": "Ingen publicerad granskning",
+        "sort_label": "Sortera efter",
+        "sort_rank": "Vår rangordning",
+        "sort_latest": "Senaste granskning",
+        "sort_count": "Flest citerade rapporter",
+        "sort_name": "Leverantörens namn",
+        "showing_all": "Visar alla {n} leverantörer.",
+        "showing_some": "Visar {a} av {b} leverantörer.",
+        "empty": "Ingen leverantör matchar filtret. Välj ett annat filter för att se hela registret.",
+        "noscript_note": (
+            "JavaScript är avstängt. Filtren fungerar inte, men tabellen nedan listar alla "
+            "leverantörer och alla citerade granskningar."
+        ),
+        "col_provider": "Leverantör",
+        "col_count": "Citerade rapporter",
+        "col_latest": "Senaste",
+        "col_firm": "Revisor(er)",
+        "col_jurisdiction": "Jurisdiktion",
+        "col_ram": "RAM-servrar",
+        "col_source": "Primärkälla",
+        "status_recent": "Inom 18 månader",
+        "status_dated": "Äldre än 18 månader",
+        "status_none": "Ingen publicerad granskning",
+        "source_link": "Leverantörens sida",
+        "caption": (
+            "Granskningsrapporter som varje leverantör citerar, enligt den länkade "
+            "leverantörssidan. Antalet omfattar både loggfria attestationer och oberoende "
+            "säkerhetsgranskningar; siffran är inte ett kvalitetsbetyg."
+        ),
+        "findings_title": "Vad registret visar",
+        "findings": [
+            (
+                "49 rapporter citeras av tio leverantörer. TunnelBear citerar flest (9), före "
+                "IVPN (7) och NordVPN, ExpressVPN och Mullvad (6 vardera). Antalet är ingen "
+                "rangordning: en leverantör kan publicera många smala granskningar, och en "
+                "aktuell, väl avgränsad granskning av loggfrågan kan vara starkare bevis än nio "
+                "äldre."
+            ),
+            (
+                "Aktualiteten skiljer sig kraftigt. Åtta leverantörer har en rapport daterad inom "
+                "18 månader från den 8 oktober 2026. CyberGhosts senaste är från januari 2025 och "
+                "Windscribes från mars 2022. AdGuard VPN publicerar ingen oberoende granskning som "
+                "vi kunde hitta, så bolagets loggfria påstående vilar på den egna policyn och "
+                "transparenssidan."
+            ),
+            (
+                "Jurisdiktion är en separat fråga. Sex av elva har sitt säte utanför "
+                "5/9/14-Eyes-allianserna; fem ligger inom dem. En granskning kan bekräfta att en "
+                "leverantör inte sparar loggar, men den kan inte ändra lagen som gäller för bolaget."
+            ),
+            (
+                "Sju leverantörer beskriver sina serverflottor som RAM-baserade. Det gör "
+                "kvarhållning svårare, men det är ett arkitekturpåstående, inte ett "
+                "granskningsresultat, och vi redovisar det därför separat."
+            ),
+        ],
+        "limits_title": "Vad registret inte är",
+        "limits": [
+            (
+                "Vi har inte beställt, utfört eller betalat för någon av granskningarna. Vi har "
+                "inte sett revisorernas arbetsmaterial."
+            ),
+            (
+                "Antalet och datumen är vad leverantören publicerar på den länkade sidan. Vi har "
+                "inte självständigt bekräftat varje rapport med revisionsbyrån. Om leverantören "
+                "listar en rapport vi inte kan identifiera räknar vi den ändå, eftersom källan är "
+                "leverantörens egen redovisning; länken låter dig kontrollera."
+            ),
+            (
+                "En granskning är en ögonblicksbild. Den kan beskriva den konfiguration revisorn "
+                "granskade, inte vad som händer på varje server varje dag därefter. En rapport "
+                "daterad februari 2026 kan omfatta en period som slutade månader tidigare."
+            ),
+            (
+                "Ingen publicerad granskning är inte bevis på loggning. Det betyder att "
+                "påståendet inte har kontrollerats oberoende i en rapport vi kunde hitta."
+            ),
+            (
+                "Granskningar mäter inte hastighet, streamingåtkomst, appkvalitet, support eller "
+                "prisvärdhet. Det betygsätts separat."
+            ),
+        ],
+        "method_title": "Hur vi räknar en granskning",
+        "method": [
+            (
+                "Vi tar med en rapport när leverantören publicerar den, eller en sammanfattning "
+                "som namnger revisorn och datum, på en sida vi kan länka till. Antalet är det "
+                "antal rapporter leverantören själv listar, inte en siffra vi har härlett."
+            ),
+            (
+                "Vi räknar loggfria attestationer, SOC 2-rapporter och oberoende "
+                "säkerhetsgranskningar tillsammans eftersom leverantörerna publicerar dem i samma "
+                "syfte: extern verifiering. Tabellen namnger revisorn så att du kan skilja dem åt."
+            ),
+            (
+                "Vi betraktar en rapport som aktuell i 18 månader från publiceringsmånaden. Det "
+                "är vår tröskel, inte en branschstandard: den rymmer en årlig revision plus tid för "
+                "publicering. Datumet är rapportens datum, inte perioden den omfattar."
+            ),
+            (
+                "Jurisdiktion hämtar vi från leverantörens publicerade bolagsadress och den "
+                "underrättelseallians som följer av den. RAM-servrar kommer från leverantörens "
+                "tekniska dokumentation. Inget av det härleds från en granskning."
+            ),
+            (
+                "Vi uppdaterar providers.json, bygger om och ändrar kontroll datumet endast när vi "
+                "har kontrollerat de länkade sidorna igen. Byggdatumet används inte som "
+                "verifieringsdatum."
+            ),
+        ],
+        "corrections": (
+            "Om en leverantör har publicerat en nyare rapport, eller om en länk här är fel, "
+            "mejla {email}."
+        ),
+        "home_title": "Vem har faktiskt granskat din VPN?",
+        "home_lede": (
+            "49 granskningsrapporter hos tio leverantörer, med revisor, datum, jurisdiktion och "
+            "RAM-status. En leverantör publicerar ingen som vi kunde hitta."
+        ),
+        "home_cta": "Öppna granskningsregistret",
+        "reviews_title": "Granskningsevidens på ett ställe",
+        "reviews_body": (
+            "Se vilka leverantörer som publicerar en oberoende granskning, vem som utförde den, "
+            "hur gammal den senaste rapporten är och vad en granskning inte kan bevisa."
+        ),
+        "reviews_cta": "Öppna granskningsregistret",
+        "method_link_title": "Granskningar är evidens, inte ett märke",
+        "method_link_body": (
+            "Vi följer varje granskning som de elva leverantörerna publicerar: revisor, datum, "
+            "omfattning och jurisdiktion. Registret säger också vad en granskning inte kan "
+            "bevisa, eftersom en logotyp inte är ett fynd."
+        ),
+        "method_link_cta": "Öppna granskningsregistret",
     },
 }
 
