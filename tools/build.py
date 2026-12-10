@@ -50,7 +50,7 @@ SITE = {
     # The date the prices and provider facts in providers.json were last
     # checked by hand. Change this only after re-checking them, never from the
     # build clock. Every visible "verified" label and Review schema date uses it.
-    "verified_on": "2026-10-08",
+    "verified_on": "2026-12-09",
     "legal_name": "Daniel Vilhelmsson",
     "email": "daniel@vpn-pick.com",
     "address": "Tessingatan 1C, 46141 Trollhättan",

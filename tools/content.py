@@ -220,8 +220,8 @@ S = {
     "audit_source_none":    {"en": "No independent audit has been published that we could find. We summarise the provider's own policy documents instead, and say so wherever the claim matters.",
                              "sv": "Ingen oberoende revision har publicerats vad vi kunnat hitta. Vi sammanfattar i stället leverantörens egna policydokument, och säger det där påståendet spelar roll."},
     "not_published":        {"en": "Not published", "sv": "Inte publicerat"},
-    "price_caveat":         {"en": "Prices change frequently and are set by the provider. The date above is when we last verified them; the provider's checkout is always authoritative, and you will never be charged the wrong amount because of an error here.",
-                             "sv": "Priser ändras ofta och sätts av leverantören. Datumet ovan är när vi senast verifierade dem; leverantörens kassa är alltid auktoriteten, och du kommer aldrig att debiteras fel på grund av ett fel här."},
+    "price_caveat":         {"en": "Prices change frequently and are set by the provider. The date above is when we last verified them; the provider's checkout is always authoritative, and you will never be charged the wrong amount because of an error here. Some providers (NordVPN, Surfshark, ExpressVPN, AdGuard) display prices excluding VAT, which may be added at checkout — Mullvad's price includes VAT. Where a provider prices in one currency only, the other figure is converted at the ECB reference rate on the verification date.",
+                             "sv": "Priser ändras ofta och sätts av leverantören. Datumet ovan är när vi senast verifierade dem; leverantörens kassa är alltid auktoriteten, och du kommer aldrig att debiteras fel på grund av ett fel här. Vissa leverantörer (NordVPN, Surfshark, ExpressVPN, AdGuard) visar priser exklusive moms, som kan läggas till i kassan — Mullvads pris inkluderar moms. När en leverantör bara prissätter i en valuta omräknas den andra siffran till ECB:s referenskurs på verifieringsdatumet."},
     "renew_explainer":      {"en": "The promotional price on {name} only applies to the initial term. Before you buy, check what the provider charges to renew, and set a reminder for the cancellation deadline in the last month of that term. A 30-day window is the standard escape hatch, but it does not exist in every plan.",
                              "sv": "Kampanjpriset för {name} gäller bara den första avtalslängden. Kontrollera vad leverantören tar för förnyelse innan du köper, och sätt en påminnelse om uppsägningsfristen under den sista månaden av avtalslängden. 30 dagars ångerrätt är den vanliga vägen ut, men den finns inte i alla planer."},
     "streaming_heading":    {"en": "Streaming and unblocking", "sv": "Streaming och upplåsning"},
@@ -849,7 +849,7 @@ AUDITS = {
             ),
             (
                 "Recency separates the field. Eight providers have a report dated within 18 "
-                "months of 8 October 2026. CyberGhost's most recent is January 2025 and "
+                "months of 9 December 2026. CyberGhost's most recent is January 2025 and "
                 "Windscribe's is March 2022. AdGuard VPN publishes no independent audit we "
                 "could find, so its no-logs claim rests on its own policy and transparency page."
             ),
@@ -1004,7 +1004,7 @@ AUDITS = {
             ),
             (
                 "Aktualiteten skiljer sig kraftigt. Åtta leverantörer har en rapport daterad inom "
-                "18 månader från den 8 oktober 2026. CyberGhosts senaste är från januari 2025 och "
+                "18 månader från den 9 december 2026. CyberGhosts senaste är från januari 2025 och "
                 "Windscribes från mars 2022. AdGuard VPN publicerar ingen oberoende granskning som "
                 "vi kunde hitta, så bolagets loggfria påstående vilar på den egna policyn och "
                 "transparenssidan."
@@ -1404,8 +1404,9 @@ FAQ_GENERAL = {
 COMPARE_FAQ = {
     "en": [
         ("Which VPN is the cheapest?",
-         "On the longest term we list, Private Internet Access at $59 for three years, "
-         "followed by Windscribe at $54 for two. Monthly prices are a different "
+         "On the longest term we list, Private Internet Access at $2.03 a month over "
+         "39 months — $79 in total. The cheapest way in is IVPN at $60 for a year. "
+         "Monthly prices are a different "
          "picture entirely and are always far higher — that gap is the main thing to look at "
          "before you commit."),
         ("Which VPN has the best privacy?",
@@ -1431,8 +1432,9 @@ COMPARE_FAQ = {
     ],
     "sv": [
         ("Vilken VPN är billigast?",
-         "På den längsta avtalslängd vi listar, Private Internet Access för cirka 590 kr i tre år, "
-         "följt av Windscribe för cirka 550 kr i två år. Månadspriser är en helt annan bild och är "
+         "På den längsta avtalslängd vi listar, Private Internet Access för cirka 816 kr "
+         "över 39 månader — 2,03 dollar i månaden. Billigast att komma i gång med är IVPN "
+         "för cirka 620 kr för ett år. Månadspriser är en helt annan bild och är "
          "alltid mycket högre — den luckan är det viktigaste att titta på innan du binder dig."),
         ("Vilken VPN har bäst integritet?",
          "Proton VPN får högst poäng på vår integritetskomponent eftersom källkodsöppna klienter, "
@@ -2015,8 +2017,8 @@ BEST_VPN_FOR = {
                                "four this provider is marked as best for."),
                 "nordvpn": ("Speed 9.4 inside the best overall score here, with 10 simultaneous devices "
                             "for the rest of the household."),
-                "surfshark": ("Speed 8.8, unlimited devices and the lowest two-year total of these three at "
-                              "59 USD — the sensible pick for a shared gaming PC."),
+                "surfshark": ("Speed 8.8, unlimited devices and the lowest long-term total of these three at "
+                              "about 63 USD over 27 months — the sensible pick for a shared gaming PC."),
             },
             "faq": [
                 ("Does a VPN reduce lag?",
@@ -2186,8 +2188,8 @@ BEST_VPN_FOR = {
                             "widest map with the least compromise."),
                 "expressvpn": ("105 countries and speed 9.6, our highest speed score, plus a "
                                "server list built for finding a working address quickly."),
-                "surfshark": ("100 countries, unlimited devices and a two-year term at 59 USD — one plan "
-                              "covers the whole family's trip."),
+                "surfshark": ("100 countries, unlimited devices and a 27-month term at about "
+                              "63 USD — one plan covers the whole family's trip."),
             },
             "faq": [
                 ("Should I use a VPN on hotel wifi?",
@@ -2723,8 +2725,8 @@ BEST_VPN_FOR = {
                                "för."),
                 "nordvpn": ("Hastighet 9,4 inuti det bästa totalbetyget här, med 10 samtidiga "
                             "enheter för resten av hushållet."),
-                "surfshark": ("Hastighet 8,8, obegränsade enheter och det lägsta tvåårspriset "
-                              "av dessa tre, 589 kr — det förnuftiga valet för en delad "
+                "surfshark": ("Hastighet 8,8, obegränsade enheter och det lägsta långsiktiga priset "
+                              "av dessa tre, cirka 648 kr för 27 månader — det förnuftiga valet för en delad "
                               "spel-PC."),
             },
             "faq": [
@@ -2921,8 +2923,8 @@ BEST_VPN_FOR = {
                 "expressvpn": ("105 länder och hastighet 9,6, vårt högsta hastighetsbetyg, "
                                "plus en serverlista byggd för att snabbt hitta en "
                                "fungerande adress."),
-                "surfshark": ("100 länder, obegränsade enheter och en tvåårsperiod på 589 kr — "
-                              "en plan täcker hela familjens resa."),
+                "surfshark": ("100 länder, obegränsade enheter och en period på 27 månader för cirka "
+                              "648 kr — en plan täcker hela familjens resa."),
             },
             "faq": [
                 ("Ska jag använda VPN på hotellets wifi?",

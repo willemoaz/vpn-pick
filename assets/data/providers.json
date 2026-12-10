@@ -1,7 +1,7 @@
 {
   "_meta": {
     "schemaVersion": 1,
-    "updated": "2026-10-04",
+    "updated": "2026-12-09",
     "note": "Single source of truth for all VPN data. Every factual claim must be traceable to the provider's own documentation or a named third-party audit. If a value cannot be verified it is written as null and rendered as 'not publicly documented' — never guessed.",
     "scoringModel": {
       "weights": {
@@ -13,7 +13,14 @@
       },
       "scale": 10
     },
-    "benchmarking": "We have NOT run our own speed benchmarks. The speed score is an editorial estimate derived from network architecture (protocol support, RAM-only vs disk, server density, dedicated streaming infrastructure) aggregated with findings from published independent reviews that we cite. 'speedTestedByUs' is false for every provider and this is disclosed on every page."
+    "benchmarking": "We have NOT run our own speed benchmarks. The speed score is an editorial estimate derived from network architecture (protocol support, RAM-only vs disk, server density, dedicated streaming infrastructure) aggregated with findings from published independent reviews that we cite. 'speedTestedByUs' is false for every provider and this is disclosed on every page.",
+    "pricing": {
+      "checkedOn": "2026-12-09",
+      "note": "Headline totals as displayed by each provider on the checked date, for the cheapest tier listed. NordVPN, Surfshark, ExpressVPN and AdGuard show SEK excluding VAT ('VAT may apply' / sales tax at checkout); Mullvad's price includes VAT. Where a provider prices in one currency only, the other currency is converted at the ECB reference rate of 2026-12-09 (1 USD = 10.3336 SEK, 1 EUR = 1.088 USD, 1 EUR = 11.243 SEK) and rounded to whole kronor. Bonus months included in a term (e.g. NordVPN's '2 years + 3 months') count in termMonths, so monthly = total / termMonths.",
+      "usdSek": 10.3336,
+      "eurUsd": 1.088,
+      "eurSek": 11.243
+    }
   },
 
   "providers": [
@@ -60,9 +67,9 @@
       "anonymousSignup": false,
       "cryptoPayment": true,
       "pricing": [
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 749, "monthlySEK": 31, "totalUSD": 74, "monthlyUSD": 3.09 },
-        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 989, "monthlySEK": 82, "totalUSD": 98, "monthlyUSD": 8.17 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 139, "monthlySEK": 139, "totalUSD": 13.99, "monthlyUSD": 13.99 }
+        { "termMonths": 27, "term": { "en": "2 years + 3 months", "sv": "2 år + 3 månader" }, "totalSEK": 679, "monthlySEK": 25.15, "totalUSD": 65.71, "monthlyUSD": 2.43 },
+        { "termMonths": 15, "term": { "en": "1 year + 3 months", "sv": "1 år + 3 månader" }, "totalSEK": 629, "monthlySEK": 41.93, "totalUSD": 60.87, "monthlyUSD": 4.06 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 129, "monthlySEK": 129, "totalUSD": 12.48, "monthlyUSD": 12.48 }
       ],
       "moneyBackDays": 30,
       "freeTier": false,
@@ -138,9 +145,9 @@
       "anonymousSignup": false,
       "cryptoPayment": true,
       "pricing": [
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 589, "monthlySEK": 25, "totalUSD": 59, "monthlyUSD": 2.49 },
-        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 699, "monthlySEK": 58, "totalUSD": 70, "monthlyUSD": 5.83 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 149, "monthlySEK": 149, "totalUSD": 15.49, "monthlyUSD": 15.49 }
+        { "termMonths": 27, "term": { "en": "2 years + 3 months", "sv": "2 år + 3 månader" }, "totalSEK": 647.73, "monthlySEK": 23.99, "totalUSD": 62.68, "monthlyUSD": 2.32 },
+        { "termMonths": 15, "term": { "en": "1 year + 3 months", "sv": "1 år + 3 månader" }, "totalSEK": 515.85, "monthlySEK": 34.39, "totalUSD": 49.92, "monthlyUSD": 3.33 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 217.89, "monthlySEK": 217.89, "totalUSD": 21.09, "monthlyUSD": 21.09 }
       ],
       "moneyBackDays": 30,
       "freeTier": false,
@@ -152,7 +159,7 @@
       },
       "pros": [
         { "en": "Unlimited device policy with no per-device cap on one subscription", "sv": "Obegränsad enhetspolicy utan gräns per enhet på en enda prenumeration" },
-        { "en": "Two-year plan at 59 USD, below NordVPN, ExpressVPN or CyberGhost", "sv": "2-årsplan för 589 kr, billigare än NordVPN, ExpressVPN eller CyberGhost" },
+        { "en": "27-month plan at about 63 USD, below NordVPN or ExpressVPN on the long term", "sv": "27-månadersplan för cirka 648 kr, billigare än NordVPN eller ExpressVPN på lång sikt" },
         { "en": "Deloitte-audited no-logs policy and 100% RAM-only servers", "sv": "Deloitte-granskad loggfri policy och 100 % RAM-servrar" },
         { "en": "Alternate Virtual Locations and IP rotation for extra flexibility", "sv": "Virtuella alternativa platser och IP-rotation för extra flexibilitet" },
         { "en": "Useful extras bundle in at no extra cost", "sv": "Användbara tillägg ingår utan extra kostnad" }
@@ -168,8 +175,8 @@
         "sv": "Alla som betalar för en familj eller ett hushåll med fler än ett halvdosin enheter, eller alla som helt enkelt vill ha lägst realistisk månadskostnad utan att gå över till en mindre, mindre granskad leverantör."
       },
       "verdict": {
-        "en": "Surfshark wins on arithmetic. One subscription covering every device you own at 2.49 USD a month on the two-year term is difficult to argue with, and the Deloitte audit means you are not trading privacy for the discount. Be aware that it is now part of the Nord Security group, so if the reason you avoid NordVPN is its corporate ownership, this does not solve that.",
-        "sv": "Surfshark vinner på ren aritmetik. En prenumeration som täcker alla dina enheter för 25 kr i månaden på 2-årsplanen är svår att argumentera emot, och Deloitte-revisionen betyder att du inte byter integritet mot rabatten. Var medveten om att de nu ingår i Nord Security-koncernen, så om skälet till att du undviker NordVPN är bolagets ägande löser det inte det."
+        "en": "Surfshark wins on arithmetic. One subscription covering every device you own at 2.32 USD a month on the 27-month term is difficult to argue with, and the Deloitte audit means you are not trading privacy for the discount. Be aware that it is now part of the Nord Security group, so if the reason you avoid NordVPN is its corporate ownership, this does not solve that.",
+        "sv": "Surfshark vinner på ren aritmetik. En prenumeration som täcker alla dina enheter för 23,99 kr i månaden på 27-månadersplanen är svår att argumentera emot, och Deloitte-revisionen betyder att du inte byter integritet mot rabatten. Var medveten om att de nu ingår i Nord Security-koncernen, så om skälet till att du undviker NordVPN är bolagets ägande löser det inte det."
       }
     },
 
@@ -216,9 +223,9 @@
       "anonymousSignup": false,
       "cryptoPayment": true,
       "pricing": [
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 1219, "monthlySEK": 51, "totalUSD": 119, "monthlyUSD": 4.96 },
-        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 1319, "monthlySEK": 110, "totalUSD": 129, "monthlyUSD": 10.75 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 189, "monthlySEK": 189, "totalUSD": 18.99, "monthlyUSD": 18.99 }
+        { "termMonths": 28, "term": { "en": "2 years + 4 months", "sv": "2 år + 4 månader" }, "totalSEK": 812, "monthlySEK": 29, "totalUSD": 78.58, "monthlyUSD": 2.81 },
+        { "termMonths": 15, "term": { "en": "1 year + 3 months", "sv": "1 år + 3 månader" }, "totalSEK": 675, "monthlySEK": 45, "totalUSD": 65.32, "monthlyUSD": 4.35 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 150, "monthlySEK": 150, "totalUSD": 14.52, "monthlyUSD": 14.52 }
       ],
       "moneyBackDays": 30,
       "freeTrial": false,
@@ -294,9 +301,9 @@
       "anonymousSignup": false,
       "cryptoPayment": true,
       "pricing": [
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 889, "monthlySEK": 37, "totalUSD": 88, "monthlyUSD": 3.68 },
-        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 949, "monthlySEK": 79, "totalUSD": 95, "monthlyUSD": 7.92 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 149, "monthlySEK": 149, "totalUSD": 15.49, "monthlyUSD": 15.49 }
+        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 942, "monthlySEK": 39.25, "totalUSD": 91.13, "monthlyUSD": 3.8 },
+        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 606, "monthlySEK": 50.5, "totalUSD": 58.62, "monthlyUSD": 4.88 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 112, "monthlySEK": 112, "totalUSD": 10.87, "monthlyUSD": 10.87 }
       ],
       "moneyBackDays": 30,
       "freeTier": true,
@@ -372,9 +379,9 @@
       "anonymousSignup": false,
       "cryptoPayment": true,
       "pricing": [
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 649, "monthlySEK": 27, "totalUSD": 64, "monthlyUSD": 2.69 },
-        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 749, "monthlySEK": 62, "totalUSD": 75, "monthlyUSD": 6.25 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 149, "monthlySEK": 149, "totalUSD": 15.49, "monthlyUSD": 15.49 }
+        { "termMonths": 26, "term": { "en": "2 years + 2 months", "sv": "2 år + 2 månader" }, "totalSEK": 640, "monthlySEK": 24.62, "totalUSD": 61.95, "monthlyUSD": 2.38 },
+        { "termMonths": 6, "term": { "en": "6 months", "sv": "6 månader" }, "totalSEK": 472, "monthlySEK": 78.67, "totalUSD": 45.63, "monthlyUSD": 7.61 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 135, "monthlySEK": 135, "totalUSD": 13.05, "monthlyUSD": 13.05 }
       ],
       "moneyBackDays": 45,
       "freeTier": false,
@@ -450,9 +457,9 @@
       "anonymousSignup": false,
       "cryptoPayment": true,
       "pricing": [
-        { "termMonths": 36, "term": { "en": "3 years", "sv": "3 år" }, "totalSEK": 589, "monthlySEK": 16, "totalUSD": 59, "monthlyUSD": 1.64 },
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 699, "monthlySEK": 29, "totalUSD": 69, "monthlyUSD": 2.90 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 129, "monthlySEK": 129, "totalUSD": 12.95, "monthlyUSD": 12.95 }
+        { "termMonths": 39, "term": { "en": "3 years + 3 months", "sv": "3 år + 3 månader" }, "totalSEK": 816, "monthlySEK": 20.92, "totalUSD": 79, "monthlyUSD": 2.03 },
+        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 495, "monthlySEK": 41.25, "totalUSD": 47.88, "monthlyUSD": 3.99 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 123, "monthlySEK": 123, "totalUSD": 11.95, "monthlyUSD": 11.95 }
       ],
       "moneyBackDays": 30,
       "freeTier": false,
@@ -464,7 +471,7 @@
       },
       "pros": [
         { "en": "Proven no-logs claim twice in US federal court, in 2016 and 2018", "sv": "Bevisad loggfrihet två gånger i amerikansk federal domstol, 2016 och 2018" },
-        { "en": "3 years for 59 USD total — the lowest monthly price in our table", "sv": "3 år för 589 kr totalt — lägsta månadspriset i vår tabell" },
+        { "en": "39 months for 79 USD total — the lowest monthly price in our table", "sv": "39 månader för cirka 816 kr totalt — lägsta månadspriset i vår tabell" },
         { "en": "Unlimited simultaneous devices and open-source apps", "sv": "Obegränsat antal samtidiga enheter och källkodsöppna appar" },
         { "en": "One of the few providers that still supports port forwarding for incoming traffic", "sv": "En av få leverantörer som fortfarande stöder portvidarebefordran för inkommande trafik" },
         { "en": "Token-based system for separating recurring and one-off payments", "sv": "Tokenbaserat system för att separera återkommande och engångsbetalningar" }
@@ -528,9 +535,8 @@
       "anonymousSignup": true,
       "cryptoPayment": true,
       "pricing": [
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 999, "monthlySEK": 42, "totalUSD": 99, "monthlyUSD": 4.12 },
-        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 1049, "monthlySEK": 87, "totalUSD": 104, "monthlyUSD": 8.67 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 159, "monthlySEK": 159, "totalUSD": 15.99, "monthlyUSD": 15.99 }
+        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 620, "monthlySEK": 51.67, "totalUSD": 60, "monthlyUSD": 5 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 62, "monthlySEK": 62, "totalUSD": 6, "monthlyUSD": 6 }
       ],
       "moneyBackDays": 30,
       "freeTier": false,
@@ -606,22 +612,21 @@
       "anonymousSignup": false,
       "cryptoPayment": false,
       "pricing": [
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 549, "monthlySEK": 23, "totalUSD": 54, "monthlyUSD": 2.25 },
-        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 599, "monthlySEK": 50, "totalUSD": 60, "monthlyUSD": 5.00 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 99, "monthlySEK": 99, "totalUSD": 9.99, "monthlyUSD": 9.99 }
+        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 713, "monthlySEK": 59.42, "totalUSD": 69, "monthlyUSD": 5.75 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 93, "monthlySEK": 93, "totalUSD": 9, "monthlyUSD": 9 }
       ],
       "moneyBackDays": 30,
       "freeTier": true,
       "freeTrial": false,
       "freeGbPerMonth": 10,
-      "scores": { "privacy": 8.2, "speed": 7.9, "price": 9.8, "streaming": 7.4, "easeOfUse": 8.6 },
+      "scores": { "privacy": 8.2, "speed": 7.9, "price": 6.6, "streaming": 7.4, "easeOfUse": 8.6 },
       "scoreBasis": {
-        "en": "The best price score in the list, because the free tier is genuinely usable and paid plans are among the cheapest. Privacy is limited by Canadian 5-Eyes jurisdiction, persistent-disk infrastructure rather than RAM-only, and no recent infrastructure audit — the newest on file covers the apps from 2022.",
-        "sv": "Högst prispoäng i listan eftersom gratisnivån är genuint användbar och betalda planer hör till de billigaste. Integriteten begränsas av kanadensisk 5-Eyes-jurisdiktion, beständig disk-infrastruktur i stället för RAM, och avsaknad av nyligen infrastrukturrevision — den senaste på fil gäller apparna från 2022."
+        "en": "The price score dropped when the cheapest term rose to $69 a year ($5.75 a month); the free tier remains genuinely usable, which keeps it mid-table. Privacy is limited by Canadian 5-Eyes jurisdiction, persistent-disk infrastructure rather than RAM-only, and no recent infrastructure audit — the newest on file covers the apps from 2022.",
+        "sv": "Prispoängen sjönk när den billigaste avtalslängden steg till 69 dollar per år (5,75 dollar i månaden); gratisnivån är fortfarande genuint användbar, vilket håller den på medelnivå. Integriteten begränsas av kanadensisk 5-Eyes-jurisdiktion, beständig disk-infrastruktur i stället för RAM, och avsaknad av nyligen infrastrukturrevision — den senaste på fil gäller apparna från 2022."
       },
       "pros": [
         { "en": "Genuinely usable free tier with 10 GB per month and unlimited devices", "sv": "Genuint användbar gratisnivå med 10 GB per månad och obegränsade enheter" },
-        { "en": "Cheapest paid 2-year plan in this comparison", "sv": "Billigaste betalda 2-årsplanen i denna jämförelse" },
+        { "en": "Paid plans are simple to price: one monthly and one yearly rate, no tiers", "sv": "Betalplanerna är enkla att prissätta: en månads- och en årsavgift, inga nivåer" },
         { "en": "Unlimited devices on both the free and paid tiers", "sv": "Obegränsade enheter på både gratis- och betalnivå" },
         { "en": "Build-your-own plan lets you pay only for the locations you add", "sv": "Bygg-din-eigen-plan låter dig betala bara för de platser du lägger till" },
         { "en": "Turning wheel and GPS spoofing are unusual extras", "sv": "Vridhjul och GPS-spoofing är ovanliga tillägg" }
@@ -685,7 +690,7 @@
       "anonymousSignup": true,
       "cryptoPayment": true,
       "pricing": [
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 55, "monthlySEK": 55, "totalUSD": 5.00, "monthlyUSD": 5.00 }
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 56.35, "monthlySEK": 56.35, "totalUSD": 5.43, "monthlyUSD": 5.43 }
       ],
       "moneyBackDays": 30,
       "freeTier": false,
@@ -693,8 +698,8 @@
       "flatMonthlyPrice": true,
       "scores": { "privacy": 9.4, "speed": 8.0, "price": 6.8, "streaming": 4.0, "easeOfUse": 7.6 },
       "scoreBasis": {
-        "en": "Anonymous signup, cash and crypto payment, a small owned infrastructure, open-source clients and the 2023 police raid. Scores are held down by a flat $5/month with no long-term discount, a 700-server network, Swedish 14-Eyes membership, and effectively no streaming support.",
-        "sv": "Anonym registrering, kontant- och kryptobetalning, en liten ägd infrastruktur, källkodsöppna klienter och razzian 2023. Poängen hålls nere av en fast 55 kr/månad utan långtidsrabatt, ett nätverk på 700 servrar, svenskt 14-Eyes-medlemskap och i praktiken ingen streaming."
+        "en": "Anonymous signup, cash and crypto payment, a small owned infrastructure, open-source clients and the 2023 police raid. Scores are held down by a flat $5.43/month with no long-term discount, a 700-server network, Swedish 14-Eyes membership, and effectively no streaming support.",
+        "sv": "Anonym registrering, kontant- och kryptobetalning, en liten ägd infrastruktur, källkodsöppna klienter och razzian 2023. Poängen hålls nere av en fast 56,35 kr/månad utan långtidsrabatt, ett nätverk på 700 servrar, svenskt 14-Eyes-medlemskap och i praktiken ingen streaming."
       },
       "pros": [
         { "en": "No email address required — you get an account number and nothing else", "sv": "Ingen e-postadress krävs — du får ett kontonummer och inget annat" },
@@ -705,7 +710,7 @@
       ],
       "cons": [
         { "en": "Effectively no streaming unblocking, and this is deliberate", "sv": "I praktiken ingen upplåsning av streaming, och det är medvetet" },
-        { "en": "Flat $5/month is expensive if you only need a VPN occasionally", "sv": "Fasta 55 kr/månad är dyrt om du bara behöver en VPN ibland" },
+        { "en": "Flat $5.43/month is expensive if you only need a VPN occasionally", "sv": "Fasta 56,35 kr/månad är dyrt om du bara behöver en VPN ibland" },
         { "en": "Small network of about 700 servers across 40 countries", "sv": "Litet nätverk på cirka 700 servrar i 40 länder" },
         { "en": "Port forwarding was discontinued for all users in 2023", "sv": "Portvidarebefordran drogs in för alla användare 2023" }
       ],
@@ -714,8 +719,8 @@
         "sv": "Personer som vill lämna så lite spår som möjligt: ingen kontoadress, ingen koppling till betalningsidentitet, inget långsiktigt kommersiellt förhållande."
       },
       "verdict": {
-        "en": "Mullvad's combination is unique in this list: no email, cash by post, one flat price, and a Swedish address you can physically visit. In 2023 police did exactly that and left with nothing. If your threat model involves not wanting a subscription relationship that a company can hold on to, this is the most honest design in our comparison — but $5 a month with no streaming support is not for casual use.",
-        "sv": "Mullvads kombination är unik i den här listan: ingen e-post, kontant per post, ett fast pris och en svensk adress du kan besöka fysiskt. 2023 gjorde polis precis det och lämnade tomhänta. Om din hotbild innefattar att inte vilja ha en prenumerationsrelation som ett bolag kan hålla kvar är detta den mest ärliga konstruktionen i vår jämförelse — men 55 kr i månaden utan streamingstöd är inte för sporadisk användning."
+        "en": "Mullvad's combination is unique in this list: no email, cash by post, one flat price, and a Swedish address you can physically visit. In 2023 police did exactly that and left with nothing. If your threat model involves not wanting a subscription relationship that a company can hold on to, this is the most honest design in our comparison — but $5.43 a month with no streaming support is not for casual use.",
+        "sv": "Mullvads kombination är unik i den här listan: ingen e-post, kontant per post, ett fast pris och en svensk adress du kan besöka fysiskt. 2023 gjorde polis precis det och lämnade tomhänta. Om din hotbild innefattar att inte vilja ha en prenumerationsrelation som ett bolag kan hålla kvar är detta den mest ärliga konstruktionen i vår jämförelse — men 56,35 kr i månaden utan streamingstöd är inte för sporadisk användning."
       }
     },
 
@@ -762,9 +767,9 @@
       "anonymousSignup": false,
       "cryptoPayment": false,
       "pricing": [
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 899, "monthlySEK": 37, "totalUSD": 88, "monthlyUSD": 3.67 },
-        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 949, "monthlySEK": 79, "totalUSD": 93, "monthlyUSD": 7.75 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 129, "monthlySEK": 129, "totalUSD": 12.99, "monthlyUSD": 12.99 }
+        { "termMonths": 36, "term": { "en": "3 years", "sv": "3 år" }, "totalSEK": 1240, "monthlySEK": 34.44, "totalUSD": 120, "monthlyUSD": 3.33 },
+        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 723, "monthlySEK": 60.25, "totalUSD": 69.99, "monthlyUSD": 5.83 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 114, "monthlySEK": 114, "totalUSD": 10.99, "monthlyUSD": 10.99 }
       ],
       "moneyBackDays": 30,
       "freeTier": true,
@@ -840,9 +845,9 @@
       "anonymousSignup": false,
       "cryptoPayment": true,
       "pricing": [
-        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 727, "monthlySEK": 30, "totalUSD": 71.76, "monthlyUSD": 2.99 },
-        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 485, "monthlySEK": 40, "totalUSD": 47.88, "monthlyUSD": 3.99 },
-        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 122, "monthlySEK": 122, "totalUSD": 11.99, "monthlyUSD": 11.99 }
+        { "termMonths": 24, "term": { "en": "2 years", "sv": "2 år" }, "totalSEK": 720, "monthlySEK": 30, "totalUSD": 69.68, "monthlyUSD": 2.9 },
+        { "termMonths": 12, "term": { "en": "1 year", "sv": "1 år" }, "totalSEK": 480, "monthlySEK": 40, "totalUSD": 46.45, "monthlyUSD": 3.87 },
+        { "termMonths": 1, "term": { "en": "1 month", "sv": "1 månad" }, "totalSEK": 121, "monthlySEK": 121, "totalUSD": 11.71, "monthlyUSD": 11.71 }
       ],
       "moneyBackDays": 30,
       "freeTier": true,
@@ -850,13 +855,13 @@
       "freeGbPerMonth": 3,
       "scores": { "privacy": 8.1, "speed": 8.3, "price": 9.0, "streaming": 7.8, "easeOfUse": 8.8 },
       "scoreBasis": {
-        "en": "No published no-logs audit holds the privacy score down, despite Cyprus jurisdiction outside the Eyes alliances and a published transparency report. The TrustTunnel protocol code was published in January 2026, but the consumer apps are closed and the server fleet is not stated to be RAM-only. Price sits near NordVPN's two-year term at 71.76 USD for 10 devices. Speed and streaming are editorial estimates, not our own benchmarks.",
-        "sv": "Ingen publicerad loggfrihetsrevision håller tillbaka integritetspoängen, trots Cypernjurisdiktion utanför Eyes-allianserna och en publicerad transparensrapport. Koden för TrustTunnel-protokollet publicerades i januari 2026, men konsumentapparna är slutna och serverflottan uppges inte vara RAM-baserad. Priset ligger nära NordVPN:s tvåårsplan med 71,76 USD för 10 enheter. Hastighet och streaming är redaktionella uppskattningar, inte våra egna mätningar."
+        "en": "No published no-logs audit holds the privacy score down, despite Cyprus jurisdiction outside the Eyes alliances and a published transparency report. The TrustTunnel protocol code was published in January 2026, but the consumer apps are closed and the server fleet is not stated to be RAM-only. Price sits near NordVPN's long-term plan at about 70 USD for two years and 10 devices. Speed and streaming are editorial estimates, not our own benchmarks.",
+        "sv": "Ingen publicerad loggfrihetsrevision håller tillbaka integritetspoängen, trots Cypernjurisdiktion utanför Eyes-allianserna och en publicerad transparensrapport. Koden för TrustTunnel-protokollet publicerades i januari 2026, men konsumentapparna är slutna och serverflottan uppges inte vara RAM-baserad. Priset ligger nära NordVPN:s långtidsplan på cirka 70 USD för två år och 10 enheter. Hastighet och streaming är redaktionella uppskattningar, inte våra egna mätningar."
       },
       "pros": [
         { "en": "Cyprus jurisdiction outside the 5/9/14-Eyes alliances, with a published transparency report", "sv": "Cypernjurisdiktion utanför 5/9/14-Eyes-allianserna, med en publicerad transparensrapport" },
         { "en": "TrustTunnel protocol code published in January 2026 for anyone to inspect", "sv": "Koden för TrustTunnel-protokollet publicerad i januari 2026 för vem som helst att granska" },
-        { "en": "Two years for 71.76 USD with 10 devices and ad blocking included", "sv": "Två år för 71,76 USD med 10 enheter och annonsblockering inkluderad" },
+        { "en": "Two years for about 70 USD with 10 devices and ad blocking included", "sv": "Två år för cirka 70 USD med 10 enheter och annonsblockering inkluderad" },
         { "en": "Free tier with 3 GB per month for trying before paying", "sv": "Gratisnivå med 3 GB per månad för att prova innan du betalar" },
         { "en": "Ad and tracker blocking plus personal DNS bundled with the subscription", "sv": "Annons- och spårningsblockering plus personlig DNS ingår i prenumerationen" }
       ],
